@@ -325,7 +325,7 @@ attribute to the iframe tag:
 This property is stored on the iframe. It is also stored and inherited to new
 [=Window=] loaded inside e.g.:
 
-<img alt="credentialless inheritance" src="./resources/inheritance.png"></img>
+<img alt="credentialless inheritance" src="./resources/inheritance.png">
 
 *Credentialless flag inheritance.*
 
@@ -372,11 +372,11 @@ of the same top-level document. Because the nonce is different every time the
 user navigate to a different document, credentialless iframes do not share
 storage across different pages, or across cross-document navigations.
 
-<img alt="nonce in partition-key" src="./resources/partition-key.png"></img>
+<img alt="nonce in partition-key" src="./resources/partition-key.png">
 
 *Storage and credentials are only shared among credentialless iframes, following normal site/origin access checks.*
 
-<img alt="page's nonce" src="./resources/page-change-nonce.png"></img>
+<img alt="page's nonce" src="./resources/page-change-nonce.png">
 
 *Storage and credentials created by credentialless iframes are no longer
 accessible after the top level frame navigated away toward a different top-level
@@ -640,7 +640,7 @@ In the <a>navigate</a> algorithm, adds step 18:
 
 18. Let |credentialless| be the result of computing the <a
   lt="navigation-credentialless">navigation's credentialless flag</a>, given
-  |browsingContext|.</p></li>
+  |browsingContext|.
 
 </div>
 
@@ -690,11 +690,11 @@ iframe.src = "https://example.test";
   class="customHighlight">and |browsingContext|'s <a>active window</a>'s
   {{Window/credentialless}} flag matches |navigationParams|'s <a
   lt="navigation-params-credentialless">credentialless</a> flag</span>, then do
-  nothing.</p>
+  nothing.
 
   Note: This means that both the <a lt="is initial about:blank">initial
   about:blank</a> [=Document=], and the new [=Document=] that is
-  about to be created, will share the same [=Window=] object.</p>
+  about to be created, will share the same [=Window=] object.
 
 </div>
 
@@ -895,7 +895,7 @@ In the <a>process a navigate fetch</a>, add step:
   ignore>currentURL</var>, <a>top-level creation URL</a> is
   |topLevelCreationURL|, <a>top-level origin</a> is
   |topLevelOrigin|, <span class="customHighlight">and <a
-  for="environment">partition nonce</a> is |partitionNonce|</div>.
+  for="environment">partition nonce</a> is |partitionNonce|</span>.
 </div>
 
 
@@ -927,7 +927,7 @@ To <a>set up a window environment settings object</a>, given a <a>URL</a>
 context</var>, null or an <a>environment</a> <var
 ignore>reservedEnvironment</var>, a <a>URL</a> |topLevelCreationURL|, an
 <a>origin</a> |topLevelOrigin|, and <span class="customHighlight">an identifier
-|partitionNonce|</span> run these steps:</p>
+|partitionNonce|</span> run these steps:
 </div>
 
 It is used in step 6.
@@ -995,7 +995,7 @@ A <a>network partition key</a> is a tuple consisting of:
 
 <div class="monkey-patch">
   <p>To <a lt="determine the network partition key">determine the network
-  partition key</dfn>, given an <a for=/>environment</a> |environment|,
+  partition key</a>, given an <a for=/>environment</a> |environment|,
   run these steps:
 
   <ol>
@@ -1057,7 +1057,7 @@ RFC6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-
 
 1. Let "partition-key" be null.
 
-2. If <span class="customHighlight">If the [=environment=]'s
+2. If <span class="customHighlight">the [=environment=]'s
    [=environment/partition nonce=] is defined</span> or an attribute-name
    case-insensitively matches the string `"Partitioned"`, then:
 
@@ -1123,7 +1123,7 @@ For each cookie in the cookie-list do the following:
    origin</a>'s [site](https://html.spec.whatwg.org/#sites).
 
 4. <span class="customHighlight">Let |request-partition-nonce| be the
-   |environment|'s [=environment/partition nonce=].
+   |environment|'s [=environment/partition nonce=].</span>
 
 5. If |request-top-site| is in a [First-Party
    Set](https://github.com/privacycg/first-party-sets), then set
@@ -1170,7 +1170,7 @@ in the [=storage key=].
 
 A <a>storage key</a> is a <a>tuple</a> consisting of:
 - An <dfn export for="storage key" lt="storage-key-origin">origin</dfn> (an <a>origin</a>). [[!HTML]]
-- <div class="customHighlight">A <dfn export for="storage key" lt="storage-key-nonce">nonce</dfn> (an identifier or null). [[!HTML]]</span>
+- <span class="customHighlight">A <dfn export for="storage key" lt="storage-key-nonce">nonce</dfn> (an identifier or null). [[!HTML]]</span>
 
 </div>
 
