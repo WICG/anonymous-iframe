@@ -1323,7 +1323,7 @@ understands the contexts and risks it is loaded in and accepts them. Provided
 our security model is safe enough outside of credentialless iframes, the
 personalization will only affect resources that are same-origin with the iframe
 anyway. Cross-origin resources to the framed document will still be
-unpersonalized, making this equivalent to COEP:credentiallesss from a security
+unpersonalized, making this equivalent to COEP:credentialless from a security
 perspective.
 
 Privacy considerations {#privacy}
@@ -1372,7 +1372,7 @@ No this feature does not change what data an origin is allowed to send to the un
 
 ## Do features in this specification allow an origin access to sensors on a user’s device? ## {#questionnaire-sensor-data}
 
-No the feature has no impacty on sensor access.
+No, the feature has no impact on sensor access.
 
 ## Do features in this specification enable new script execution/loading mechanisms? ## {#questionnaire-string-to-script}
 
@@ -1386,7 +1386,7 @@ No the feature is strictly confined to one device.
 
 No the feature has no impact on UI.
 
-## What temporary identifiers do the feautures in this specification create or expose to the web? ## {#questionnaire-temporary-id}
+## What temporary identifiers do the features in this specification create or expose to the web? ## {#questionnaire-temporary-id}
 
 No temporary identifiers are created.
 
