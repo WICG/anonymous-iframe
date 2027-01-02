@@ -672,7 +672,7 @@ credentialless flag different from what is in the navigation params.
 
 Example: This is useful in this case:
 ```js
-const iframe = document.body.createElement("iframe");
+const iframe = document.createElement("iframe");
 iframe.credentialless = true;
 document.body.appendChild(iframe);
 iframe.credentialless = false;
