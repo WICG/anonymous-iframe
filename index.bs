@@ -315,7 +315,7 @@ can be leaked to the attacker.
 What are iframes credentialless? {#proposal-whatis}
 --------------------------------
 
-Documents can create an iframe credentialless by adding an `credentialless`
+Documents can create an iframe credentialless by adding a `credentialless`
 attribute to the iframe tag:
 
 ```html
@@ -338,7 +338,7 @@ constant attribute:
 ```js
 window.credentialless
 ```
-It is true for [=Window=] loaded immediately inside an credentialless iframe, or
+It is true for [=Window=] loaded immediately inside a credentialless iframe, or
 deeper below it.
 
 Credentialless iframes and credentials {#proposal-credentials}
@@ -365,7 +365,7 @@ state](https://github.com/MattMenke2/Explainer---Partition-Network-State) and
 [Cookie State](https://github.com/DCtheTall/CHIPS)), the storage key of an
 environment will no longer be its simple origin as currently described in the
 spec. Instead it will be a combination of the origin and the top-level site URL.
-In an credentialless iframe, we will replace the top-level site URL in the
+In a credentialless iframe, we will replace the top-level site URL in the
 partition key by a nonce value, determined once per top-level document. As a
 result, the nonce is shared for every credentialless iframe that is a descendant
 of the same top-level document. Because the nonce is different every time the
@@ -400,7 +400,7 @@ How do credentialless iframes interact with COEP {#proposal-interactions}
 
 Our proposition is that credentialless iframes are safe enough to embed in a
 COEP page, even if they haven’t opted to do so by sending a COEP header. Thus,
-when navigating to a document in an credentialless iframe, we do not check
+when navigating to a document in a credentialless iframe, we do not check
 whether it has a COEP and CORP header, even if its parent does not have a COEP
 of unsafe-none.
 
@@ -667,7 +667,7 @@ When creating a new [=Window=] in the <a>browsing context</a>, pass the
 
 ---
 
-The [=Window=] object must not be reused, when it would lead to keeping an
+The [=Window=] object must not be reused, when it would lead to keeping a
 credentialless flag different from what is in the navigation params.
 
 Example: This is useful in this case:
@@ -714,7 +714,7 @@ In the <a>window open steps</a>, adds step 5:
 
 ### General section ### {#spec-section}
 
-Add an "Credentialless iframe" sub-section inside [Loading web
+Add a "Credentialless iframe" sub-section inside [Loading web
 pages](https://html.spec.whatwg.org/C/#browsers) section, in between the [Sandboxing
 one](https://html.spec.whatwg.org/C/#sandboxing) and the [Sandboxing
 one](https://html.spec.whatwg.org/C/#sandboxing) and the [Cross-origin opener
@@ -732,7 +732,7 @@ Each {{iframe}} element has a mutable
 <div class="monkey-patch">
   Each {{Window}} has a constant {{Window/credentialless}} flag.
 
-An <dfn export>credentialless Window</dfn> is a {{Window}}, whose
+A <dfn export>credentialless Window</dfn> is a {{Window}}, whose
 {{Window/credentialless}} flag is true.
 </div>
 
@@ -1213,7 +1213,7 @@ Usage of existing credentials {#security-existing-credentials}
 -----------------------------
 
 The most dangerous attack is also the most straightforward. The attacker embeds
-an credentialless iframe with resources for which the user already has credentials.
+a credentialless iframe with resources for which the user already has credentials.
 The attacker then reads the personalized resources inside the iframe, which are
 not public data.
 
@@ -1228,7 +1228,7 @@ resources using existing credentials.
 Usage of new credentials {#security-new-credentials}
 ------------------------
 
-In this attack, the attacker embeds an credentialless iframe. As explained above, the
+In this attack, the attacker embeds a credentialless iframe. As explained above, the
 credentialless iframe starts from a blank slate when it comes to credentials and
 shared storage. However, the credentialless iframe could register new credentials and
 use those to request personalized resources. The attacker can then read those.
@@ -1240,8 +1240,8 @@ after the user logs into the credentialless iframe.
 
 Finally, there is the question of how long such credentials should persist, and
 how they should be shared across credentialless iframes. For example, one could
-imagine that the user visits a legitimate page with an credentialless iframe A where
-they log in. Then they visit an attacker page with an credentialless iframe of the
+imagine that the user visits a legitimate page with a credentialless iframe A where
+they log in. Then they visit an attacker page with a credentialless iframe of the
 same origin A. If they are still logged into A, the attacker page could steal
 data from personalized subresources.
 
@@ -1258,7 +1258,7 @@ this from happening, we restrict the iframe ability to open popups (e.g. all
 popups are opened with no-opener set), and access the WebID API when it ships.
 
 In terms of lifetime and sharing of credentials, they are bound to the lifetime
-of the credentialless iframe. So if a page creates an credentialless iframe, documents in
+of the credentialless iframe. So if a page creates a credentialless iframe, documents in
 the subtree of the credentialless iframe get a clean slate of credentials and shared
 storage. Documents in the subtree can create credentials. They can share them
 among themselves (as long as they respect the same-origin policy), and only
@@ -1282,7 +1282,7 @@ personalized based on a user IP address.
 We plan on dealing with the private network case by deploying Private Network
 Access restrictions. During the CORS preflight introduced by [Private Network
 Access restrictions](https://wicg.github.io/private-network-access/), the
-servers will be able to check that their resource will be rendered in an
+servers will be able to check that their resource will be rendered in a
 credentialless iframe context by checking the Sec-Fetch-COEP header. Note that only
 local-network documents which enable HTTPS could potentially be exposed (because
 MIX should prevent HTTP resources from being loaded by a page with COI). This
@@ -1294,7 +1294,7 @@ compared to the advantage of not using credentials on more requests overall.
 Capture of user input {#security-user-input-capture}
 ---------------------
 
-In this attack, the attacker embeds an credentialless iframe that can receive user
+In this attack, the attacker embeds a credentialless iframe that can receive user
 input. It then reads the user input.
 
 **Mitigation:**
@@ -1341,13 +1341,13 @@ See [[SecurityPrivacyQuestionnaire]] ([link](https://www.w3.org/TR/security-priv
 
 ## What information might this feature expose to Web sites or other parties, and for what purposes is that exposure necessary? ## {#questionnaire-purpose}
 
-The `window.credentialless` method exposes whether a document is loaded in an
+The `window.credentialless` attribute exposes whether a document is loaded in a
 credentialless iframe or not, allowing a document to change its behavior depending on
 the availability of existing credentials or stored resources.
 
 ## Do features in your specification expose the minimum amount of information necessary to enable their intended uses? ## {#questionnaire-minimum-data}
 
-Yes. The only thing exposed is whether a document is embedded inside an
+Yes. The only thing exposed is whether a document is embedded inside a
 credentialless iframe or not.
 
 ## How do the features in your specification deal with personal information, personally-identifiable information (PII), or information derived from them? ## {#questionnaire-personal-data}
